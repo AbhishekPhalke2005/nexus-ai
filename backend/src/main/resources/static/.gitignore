@@ -1,0 +1,15 @@
+# Local database credentials
+backend/src/main/resources/application.properties
+
+# Java build files
+backend/target/
+**/target/
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
