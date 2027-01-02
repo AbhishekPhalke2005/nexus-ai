@@ -13,17 +13,27 @@ public class Ticket {
 
     private String title;
 
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     private String priority;
 
     private String status;
 
+    private String category;
+
+    @Column(columnDefinition = "TEXT")
+    private String reason;
+
+    @Column(columnDefinition = "TEXT")
+    private String suggestedReply;
+
     // Default constructor
     public Ticket() {
     }
 
     // Getters and Setters
+
     public Long getId() {
         return id;
     }
@@ -62,5 +72,29 @@ public class Ticket {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getReason() {
+        return reason;
+    }
+
+    public void setReason(String reason) {
+        this.reason = reason;
+    }
+
+    public String getSuggestedReply() {
+        return suggestedReply;
+    }
+
+    public void setSuggestedReply(String suggestedReply) {
+        this.suggestedReply = suggestedReply;
     }
 }
