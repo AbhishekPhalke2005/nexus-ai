@@ -17,15 +17,31 @@ public class TicketController {
         this.ticketService = ticketService;
     }
 
-    // Create a new ticket
     @PostMapping
     public Ticket createTicket(@RequestBody Ticket ticket) {
         return ticketService.createTicket(ticket);
     }
 
-    // Get all tickets
     @GetMapping
     public List<Ticket> getAllTickets() {
         return ticketService.getAllTickets();
+    }
+
+    @GetMapping("/{id}")
+    public Ticket getTicketById(@PathVariable Long id) {
+        return ticketService.getTicketById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Ticket updateTicket(
+            @PathVariable Long id,
+            @RequestBody Ticket ticket) {
+        return ticketService.updateTicket(id, ticket);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteTicket(@PathVariable Long id) {
+        ticketService.deleteTicket(id);
+        return "Ticket deleted successfully!";
     }
 }
